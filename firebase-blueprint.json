@@ -1,0 +1,152 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated client profile and notification preferences.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 160
+        },
+        "phone": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "notificationSms": {
+          "type": "boolean"
+        },
+        "notificationEmail": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "displayName", "email", "notificationSms", "notificationEmail", "createdAt", "updatedAt"]
+    },
+    "OrderSummary": {
+      "title": "OrderSummary",
+      "description": "Real-time client order summary synchronized for live status tracking.",
+      "type": "object",
+      "properties": {
+        "trackingCode": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9\\-]+$"
+        },
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "status": {
+          "type": "string",
+          "enum": ["received", "sketching", "designing", "review", "delivered"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["orange_money", "mtn_momo", "free_cv"]
+        },
+        "totalAmountXaf": {
+          "type": "number"
+        },
+        "estimatedDelivery": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["trackingCode", "userId", "customerName", "status", "paymentMethod", "totalAmountXaf", "estimatedDelivery", "createdAt", "updatedAt"]
+    },
+    "ClientNotification": {
+      "title": "ClientNotification",
+      "description": "Personalized client notification pushed on order milestones or support replies.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "body": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "category": {
+          "type": "string",
+          "enum": ["order", "payment", "promo", "support"]
+        },
+        "trackingCode": {
+          "type": "string",
+          "maxLength": 32
+        },
+        "isRead": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "title", "body", "category", "isRead", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated user profile and notification preferences (PII restricted to owner and admin)."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderSummary" },
+      "description": "Client order status summaries synced for real-time tracking."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/ClientNotification" },
+      "description": "Personalized client notifications."
+    }
+  }
+}

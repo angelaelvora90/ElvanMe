@@ -1,0 +1,8 @@
+{
+  "name": "Elvorash",
+  "description": "Atelier de création numérique d'inspiration Bantu : logos, bannières, flyers, CV gratuits, cartes de vœux et invitations sur mesure avec paiement Orange Money & MTN MoMo Cameroun.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
